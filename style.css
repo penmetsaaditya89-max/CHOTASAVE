@@ -1,0 +1,151 @@
+/* ====== GLOBAL ====== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f2f2f2;
+}
+
+.page {
+  display: none;
+  padding: 20px;
+}
+
+.page.active {
+  display: block;
+}
+
+/* ====== HEADINGS ====== */
+h2, h3, h4 {
+  text-align: center;
+  color: var(--main, #27ae60);
+}
+
+/* ====== BUTTONS ====== */
+button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover { opacity: 0.9; }
+
+/* Colored Buttons */
+button.exit { background: #e74c3c; color: white; }
+button.back { background: #7f8c8d; color: white; }
+button.forgot { background: #f39c12; color: white; }
+
+/* Normal Action Buttons */
+.page button:not(.exit):not(.back):not(.forgot) {
+  background: var(--main, #27ae60);
+  color: white;
+}
+
+/* ====== INPUTS ====== */
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.input-eye {
+  position: relative;
+}
+
+.input-eye span {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* ====== BALANCE CARD ====== */
+.balance, .balance-card {
+  background: var(--main, #27ae60);
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+/* ====== RECIPIENT & INPUT CARD ====== */
+.recipient-card, .input-card {
+  background: #fff;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* ====== RECENT TRANSACTIONS ====== */
+#recentTx {
+  background: #f1f1f1;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+#recentTx p { margin: 5px 0; }
+
+/* ====== ALERTS ====== */
+.alert {
+  background: #e74c3c;
+  color: white;
+  padding: 15px;
+  margin: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.alert.hidden { display: none; }
+
+/* ====== TOAST ====== */
+.toast {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #27ae60;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  display: none;
+}
+
+.toast.show {
+  display: block;
+  animation: fadeInOut 3s;
+}
+
+@keyframes fadeInOut {
+  0%,100% {opacity:0;}
+  10%,90% {opacity:1;}
+}
+
+/* ====== THEME COLORS ====== */
+:root {
+  --main: #27ae60; /* default green */
+}
+
+/* Blue theme */
+body[data-theme="blue"] { --main: #3498db; }
+
+/* Purple theme */
+body[data-theme="purple"] { --main: #8e44ad; }
+
+/* Orange theme */
+body[data-theme="orange"] { --main: #e67e22; }
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 480px) {
+  input, select, button { font-size: 14px; }
+}

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChotaSave - Fintech App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN / CREATE LOGIN PIN -->
+<div id="security" class="page active">
+  <h2 id="secTitle">🔐 App Security</h2>
+  <div class="input-eye">
+    <input id="loginPin" type="password" placeholder="Enter Login PIN">
+    <span onclick="togglePassword('loginPin', this)">👁️</span>
+  </div>
+  <button onclick="authLogin()">Continue</button>
+  <button class="forgot" onclick="forgotPassword()">Forgot Password?</button>
+  <button class="exit" onclick="exitApp()">❌ Exit</button>
+</div>
+
+<!-- OTP SCREEN FOR FORGOT PASSWORD -->
+<div id="otpPage" class="page">
+  <h3>Enter OTP</h3>
+  <p>OTP sent to your registered mobile/email (Demo)</p>
+  <div id="demoOtp" style="background:#eee;padding:10px;text-align:center;font-weight:bold;margin:10px 0;border-radius:8px;">000000</div>
+  <input id="otpInput" type="number" placeholder="Enter OTP">
+  <button onclick="verifyOTP()">Verify OTP</button>
+  <button class="back" onclick="back()">⬅ Back</button>
+</div>
+
+<!-- RESET LOGIN PIN -->
+<div id="resetPinPage" class="page">
+  <h3>Reset Login PIN</h3>
+  <div class="input-eye">
+    <input id="newForgotPin" type="password" placeholder="Enter New Login PIN">
+    <span onclick="togglePassword('newForgotPin', this)">👁️</span>
+  </div>
+  <button onclick="resetForgotPIN()">Save PIN</button>
+  <button class="back" onclick="back()">⬅ Back</button>
+</div>
+
+<!-- CREATE TRANSACTION PIN -->
+<div id="setTxn" class="page">
+  <h3>🔐 Create Transaction PIN</h3>
+  <div class="input-eye">
+    <input id="createTxn" type="password" placeholder="Create Transaction PIN">
+    <span onclick="togglePassword('createTxn', this)">👁️</span>
+  </div>
+  <button onclick="saveTxn()">Save</button>
+  <button class="back" onclick="back()">⬅ Back</button>
+</div>
+
+<!-- HOME DASHBOARD -->
+<div id="home" class="page">
+  <h2>ChotaSave</h2>
+  <div class="balance">Balance: ₹<span id="balance">1000</span></div>
+  <button onclick="go('transfer')">Send Money</button>
+  <button onclick="go('invest')">Investment</button>
+  <button onclick="go('charts')">Analytics</button>
+  <button onclick="go('merchant')">Merchant QR</button>
+  <button onclick="go('statement')">Statement</button>
+  <button onclick="go('profile')">Profile / KYC</button>
+  <button onclick="go('settings')">Settings</button>
+</div>
+
+<!-- SEND MONEY -->
+<div id="transfer" class="page">
+  <h3>Send Money</h3>
+  <div class="balance-card">Current Balance: ₹<span id="balance2">300000</span></div>
+
+  <div class="recipient-card">
+    <label>Select Recipient:</label>
+    <select id="upi">
+      <option>vishnu@upi</option>
+      <option>adityavarma@upi</option>
+      <option>guru@upi</option>
+      <option>surya@upi</option>
+      <option>navatej@upi</option>
+      <option>vasmi@upi</option>
+      <option>baby@upi</option>
+      <option>ashok@upi</option>
+    </select>
+  </div>
+
+  <div class="input-card">
+    <input id="amount" type="number" placeholder="Enter Amount">
+    <div class="input-eye">
+      <input id="txnPin" type="password" placeholder="Transaction PIN">
+      <span onclick="togglePassword('txnPin', this)">👁️</span>
+    </div>
+  </div>
+
+  <button onclick="send()">Pay</button>
+
+  <h4>Recent Transactions</h4>
+  <div id="recentTx">
+    <p>₹200 → Vishnu (SUCCESS)</p>
+    <p>₹50 → Guru (SUCCESS)</p>
+  </div>
+
+  <button class="back" onclick="back()">⬅ Back</button>
+</div>
+
+<!-- INVESTMENTS -->
+<div id="invest" class="page">
+  <h3>Investment Plans</h3>
+  <label>Choose Daily Investment:</label>
+  <select id="dailyAmount">
+    <option value="1">₹1/day</option>
+    <option value="2">₹2/day</option>
+    <option value="3">₹3/day</option>
+    <option value="4">₹4/day</option>
+    <option value="5">₹5/day</option>
+  </select>
+
+  <label>Select Duration (Years):</label>
+  <select id="duration">
+    <option value="1">1 Year</option>
+    <option value="2">2 Years</option>
+    <option value="3">3 Years</option>
+    <option value="4">4 Years</option>
+    <option value="5">5 Years</option>
+    <option value="10">10 Years</option>
+  </select>
+
+  <button onclick="startInvestment()">Start / Update Investment</button>
+
+  <h4>Investment Progress</h4>
+  <div>Days Invested: <span id="invDays">0</span></div>
+  <div>Total Invested: ₹<span id="invTotal">0</span></div>
+  <div>Expected Cashback: ₹<span id="invCashback">0</span></div>
+
+  <button onclick="autoInvest()">Invest Today</button>
+  <button class="back" onclick="back()">⬅ Back</button>
+</div>
+
+<!-- CHART / ANALYTICS -->
+<div id="charts" class="page">
+  <h3>Analytics</h3>
+  <canvas id="chart" width="280" height="150"></canvas>
+  <button class="back" onclick="back()">⬅ Back</button>
+</div>
+
+<!-- MONTHLY STATEMENT -->
+<div id="statement" class="page">
+  <h3>Monthly Statement</h3>
+  <select onchange="loadStatement(this.value)">
+    <option value="jan">January</option>
+    <option value="feb">February</option>
+  </select>
+  <div id="list"></div>
+  <button class="back" onclick="back()">⬅ Back</button>
+</div>
+
+<!-- MERCHANT QR -->
+<div id="merchant" class="page">
+  <h3>Merchant QR</h3>
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=chotasave@upi">
+  <button class="back" onclick="back()">⬅ Back</button>
+</div>
+
+<!-- PROFILE / KYC -->
+<div id="profile" class="page">
+  <h3>User Profile</h3>
+  <input placeholder="Name">
+  <input placeholder="Aadhaar / PAN">
+  <button>KYC Submit</button>
+  <button class="back" onclick="back()">⬅ Back</button>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="page">
+  <h3>Settings</h3>
+  <h4>Change Login PIN</h4>
+  <div class="input-eye">
+    <input id="oldLogin" type="password" placeholder="Old Login PIN">
+    <span onclick="togglePassword('oldLogin', this)">👁️</span>
+  </div>
+  <div class="input-eye">
+    <input id="newLogin" type="password" placeholder="New Login PIN">
+    <span onclick="togglePassword('newLogin', this)">👁️</span>
+  </div>
+  <button onclick="changeLoginPin()">Change Login PIN</button>
+
+  <h4>Change Transaction PIN</h4>
+  <div class="input-eye">
+    <input id="oldTxn" type="password" placeholder="Old Transaction PIN">
+    <span onclick="togglePassword('oldTxn', this)">👁️</span>
+  </div>
+  <div class="input-eye">
+    <input id="newTxn" type="password" placeholder="New Transaction PIN">
+    <span onclick="togglePassword('newTxn', this)">👁️</span>
+  </div>
+  <button onclick="changeTxnPin()">Change Transaction PIN</button>
+
+  <h4>Theme Color</h4>
+  <select onchange="setTheme(this.value)">
+    <option value="green">Green</option>
+    <option value="blue">Blue</option>
+    <option value="purple">Purple</option>
+    <option value="orange">Orange</option>
+  </select>
+
+  <h4>Language</h4>
+  <select onchange="setLang(this.value)">
+    <option value="en">English</option>
+    <option value="te">తెలుగు</option>
+    <option value="hi">हिंदी</option>
+    <option value="ta">தமிழ்</option>
+    <option value="bn">বাংলা</option>
+    <option value="gu">ગુજરાતી</option>
+    <option value="ml">മലയാളം</option>
+    <option value="kn">ಕನ್ನಡ</option>
+  </select>
+
+  <button class="back" onclick="back()">⬅ Back</button>
+</div>
+
+<!-- FRAUD ALERT -->
+<div id="fraud" class="alert hidden">
+ ⚠️ Suspicious Transaction  
+ <button onclick="confirmFraud()">Confirm</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
